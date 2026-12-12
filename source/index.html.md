@@ -1234,7 +1234,7 @@ movimento.saidas       | Pessoas que deixaram de ser sindicalizadas no mês
 movimento.novas_oposicoes | Pessoas que passaram a opositoras no mês
 movimento_desde        | Primeiro mês (AAAA-MM) com histórico de status sindical gravado na entidade, ou `null`
 
-O movimento usa a data do fato registrada no histórico do status sindical (por exemplo, a data de sindicalização informada) ou, quando ela não existe, a data em que a mudança foi gravada. Cada pessoa conta uma vez por indicador no mês. A reclassificação em lote do status sindical não entra no movimento.
+O movimento usa a data do fato registrada no histórico do status sindical (por exemplo, a data de sindicalização informada) ou, quando ela não existe, a data em que a mudança foi gravada. Cada pessoa conta uma vez por indicador no mês. Não entram no movimento a reclassificação em lote do status sindical nem a correção de vínculo (vínculo excluído por ter sido lançado errado).
 
 ### Erros
 
