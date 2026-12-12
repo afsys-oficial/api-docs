@@ -1162,6 +1162,87 @@ motivo_cancelamento   | text    | Boleto com problema
 `PATCH https://webapi.afsys.com.br/v2/boletos/:id/cancelar`
 
 
+# Aplicativo do gestor
+
+Rotas usadas pelo aplicativo do gestor do sindicato. São exclusivas para usuários do sistema: o token de associado recebe `403`.
+
+## Quadro social
+
+> Exemplo de requisição:
+
+```shell
+curl -X GET "https://webapi.afsys.com.br/v2/app/quadro_social?mes=2026-12" \
+     -H "Authorization: Bearer SEU-TOKEN"
+```
+
+> Exemplo de resposta:
+
+```json
+{
+  "data_referencia": "2026-12-12",
+  "quadro": {
+    "sindicalizado": 1248,
+    "nao_sindicalizado": 686,
+    "opositor": 40,
+    "aposentado": 122,
+    "socio_usuario": 19,
+    "desfiliacao_sindical": 10,
+    "desligado": 70,
+    "pre_cadastro": 28
+  },
+  "taxa_sindicalizacao": 63.2,
+  "movimento": {
+    "mes": "2026-12",
+    "filiacoes": 6,
+    "saidas": 2,
+    "novas_oposicoes": 2
+  },
+  "movimento_desde": "2026-09"
+}
+```
+
+Devolve só números do quadro social da entidade do usuário, sem nomes nem identificadores de pessoas.
+
+Exige o módulo **Quadro social** do aplicativo ligado na entidade e a permissão de visualizar associados. O `GET /v2/app/config` informa os dois: `modulos` contém `quadro_social` e `permissoes.ver_quadro_social` é `true`.
+
+### HTTP Request
+
+`GET https://webapi.afsys.com.br/v2/app/quadro_social`
+
+### Query Parameters
+
+Parametro | Tipo   | Exemplo   | Descrição
+--------- | ------ | --------- | ------------------------------------------------------------------
+mes       | string | 2026-12   | Mês do movimento, no formato AAAA-MM. Padrão: mês atual no horário de Brasília. Não pode ser posterior ao mês atual
+
+### Quem entra na contagem
+
+Só cadastros ativos e com cadastro completo (`cadastrado` ou `autorizado`) ou com pedido de exclusão ou revogação em andamento. Cadastros inativos, pendentes de aprovação, excluídos e revogados ficam de fora.
+
+O usuário com sub-sedes vinculadas vê só os trabalhadores com vínculo admitido em empresa dessas sub-sedes ou em empresa sem sub-sede. Por isso, para ele, `desligado` e `pre_cadastro`, que não têm vínculo admitido, ficam em zero. O movimento segue a mesma regra, pela empresa registrada no histórico.
+
+### Campos da resposta
+
+Campo                  | Descrição
+---------------------- | -------------------------------------------------------------------------------------------
+data_referencia        | Data de hoje no horário de Brasília (AAAA-MM-DD)
+quadro                 | Quantidade de trabalhadores em cada status sindical (veja o campo `status_sindical` em Associados)
+taxa_sindicalizacao    | Percentual com uma casa decimal: sindicalizados ÷ (sindicalizados + contribuintes + opositores). É `0.0` quando a soma é zero
+movimento.mes          | Mês do movimento (AAAA-MM)
+movimento.filiacoes    | Pessoas que passaram de não sindicalizadas para sindicalizadas no mês
+movimento.saidas       | Pessoas que deixaram de ser sindicalizadas no mês
+movimento.novas_oposicoes | Pessoas que passaram a opositoras no mês
+movimento_desde        | Primeiro mês (AAAA-MM) com histórico de status sindical gravado na entidade, ou `null`
+
+O movimento usa a data do fato registrada no histórico do status sindical (por exemplo, a data de sindicalização informada) ou, quando ela não existe, a data em que a mudança foi gravada. Cada pessoa conta uma vez por indicador no mês. A reclassificação em lote do status sindical não entra no movimento.
+
+### Erros
+
+Código | Situação
+------ | ----------------------------------------------------------------
+403    | Token de associado, módulo Quadro social desligado ou usuário sem permissão de visualizar associados
+422    | `mes` fora do formato AAAA-MM ou posterior ao mês atual
+
 # Associados Interessados
 
 Os associados interessados são pessoas que desejam se associar ao sindicato. Esses recurso gerará um pré-cadastro de associados que poderá aprovado ou reprovado dentro do sistema.
@@ -1374,6 +1455,10 @@ nao_sindicalizado        | Não sindicalizado
 opositor                 | Opositor
 socio_usuario            | Sócio usuário
 desfiliacao_sindical     | Desfiliação sindical
+aposentado               | Aposentado
+desligado                | Desligado da empresa
+pre_cadastro             | Pré-cadastro
+fora_da_base             | Fora da base (cadastro inativo)
 
 ### Campo `empresas[].status`
 
