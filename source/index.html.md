@@ -1193,9 +1193,24 @@ curl -X GET "https://webapi.afsys.com.br/v2/app/quadro_social?mes=2026-12" \
   "taxa_sindicalizacao": 63.2,
   "movimento": {
     "mes": "2026-12",
-    "filiacoes": 6,
-    "saidas": 2,
-    "novas_oposicoes": 2
+    "filiacoes": 8,
+    "saidas": 10,
+    "novas_oposicoes": 3,
+    "filiacoes_por_tipo": {
+      "nova": 6,
+      "reativacao": 1,
+      "voltou_apos_oposicao": 1
+    },
+    "saidas_por_motivo": {
+      "inativados": 3,
+      "desligados": 1,
+      "opositores": 1,
+      "desfiliados": 1,
+      "aposentados": 1,
+      "socios_usuarios": 1,
+      "desmarcados": 2,
+      "outros": 0
+    }
   },
   "movimento_desde": "2026-09"
 }
@@ -1229,12 +1244,24 @@ data_referencia        | Data de hoje no horário de Brasília (AAAA-MM-DD)
 quadro                 | Quantidade de trabalhadores em cada status sindical (veja o campo `status_sindical` em Associados)
 taxa_sindicalizacao    | Percentual com uma casa decimal: sindicalizados ÷ (sindicalizados + contribuintes + opositores). É `0.0` quando a soma é zero
 movimento.mes          | Mês do movimento (AAAA-MM)
-movimento.filiacoes    | Pessoas que passaram de não sindicalizadas para sindicalizadas no mês
-movimento.saidas       | Pessoas que deixaram de ser sindicalizadas no mês
+movimento.filiacoes    | Pessoas cujo status sindical passou a `sindicalizado` no mês. É a soma de `filiacoes_por_tipo`
+movimento.saidas       | Pessoas cujo status sindical deixou de ser `sindicalizado` no mês. É a soma de `saidas_por_motivo`
 movimento.novas_oposicoes | Pessoas que passaram a opositoras no mês
+movimento.filiacoes_por_tipo | Filiações separadas pelo status anterior: `reativacao` (vinha de fora da base, isto é, cadastro reativado), `voltou_apos_oposicao` (era opositor) e `nova` (os demais). Todas as chaves vêm sempre, mesmo com zero
+movimento.saidas_por_motivo | Saídas separadas pelo novo status: `inativados` (fora da base), `desligados` (desligado), `opositores`, `desfiliados` (desfiliação sindical), `aposentados`, `socios_usuarios`, `desmarcados` (contribuinte) e `outros` (os demais, como pré-cadastro). Todas as chaves vêm sempre, mesmo com zero
 movimento_desde        | Primeiro mês (AAAA-MM) com histórico de status sindical gravado na entidade, ou `null`
 
-O movimento usa a data do fato registrada no histórico do status sindical quando ela descreve a própria mudança: a data de sindicalização (sindicalizado), a de demissão (desligado), a de início da carta (opositor) e a de inativação (fora da base). Nos demais casos, por exemplo aposentado e sócio usuário, usa a data em que a mudança foi gravada. Um lançamento com data retroativa cai no mês dessa data, mesmo que seja anterior a `movimento_desde`. Cada pessoa conta uma vez por indicador no mês. Não entram no movimento a reclassificação em lote do status sindical nem a correção de vínculo (vínculo excluído por ter sido lançado errado).
+#### Regra do movimento
+
+O movimento compara o status sindical anterior e o novo, registrados no histórico. A marcação de sindicalizado sozinha não conta: a mudança só da marcação, sem mudar o status (por exemplo, o vencimento da carta de um opositor ou do evento de um sócio usuário que continuam no mesmo status), não é filiação nem saída. A inativação de um sindicalizado é saída e a reativação é filiação.
+
+Datas usadas:
+
+* **Filiação:** a data de sindicalização registrada; sem ela, a data em que a mudança foi gravada. Um lançamento retroativo cai no mês da data de sindicalização informada, mesmo que seja anterior a `movimento_desde`. Na reativação de um cadastro inativo que continua marcado como sindicalizado, o AFSYS troca a data de sindicalização pelo dia da reativação (horário de Brasília), então a reativação conta no mês em que aconteceu. A data anterior fica guardada no histórico do status sindical e na auditoria do cadastro.
+* **Saída:** a data de inativação (inativados), a de demissão (desligados) ou a de início da carta (opositores). Nos demais motivos, a data em que a mudança foi gravada, porque o histórico de aposentado e de sócio usuário guarda a data da admissão ou do evento, e não a da mudança.
+* **Nova oposição:** a data de início da carta.
+
+Cada pessoa conta uma vez em cada indicador no mês. Quem teve mais de uma filiação (ou mais de uma saída) no mês entra pelo tipo (ou motivo) da última, de modo que o detalhe soma exatamente o total. Não entram no movimento a reclassificação em lote do status sindical nem a correção de vínculo (vínculo excluído por ter sido lançado errado).
 
 ### Erros
 
