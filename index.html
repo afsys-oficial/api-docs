@@ -334,6 +334,14 @@
               </ul>
           </li>
           <li>
+            <a href="#aplicativo-do-gestor" class="toc-h1 toc-link" data-title="Aplicativo do gestor">Aplicativo do gestor</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#quadro-social" class="toc-h2 toc-link" data-title="Quadro social">Quadro social</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
             <a href="#associados-interessados" class="toc-h1 toc-link" data-title="Associados Interessados">Associados Interessados</a>
               <ul class="toc-list-h2">
                   <li>
@@ -2116,6 +2124,156 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 </tbody></table>
 <h3 id='http-request-15'>HTTP Request</h3>
 <p><code>PATCH https://webapi.afsys.com.br/v2/boletos/:id/cancelar</code></p>
+<h1 id='aplicativo-do-gestor'>Aplicativo do gestor</h1>
+<p>Rotas usadas pelo aplicativo do gestor do sindicato. São exclusivas para usuários do sistema: o token de associado recebe <code>403</code>.</p>
+<h2 id='quadro-social'>Quadro social</h2>
+<blockquote>
+<p>Exemplo de requisição:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET <span class="s2">"https://webapi.afsys.com.br/v2/app/quadro_social?mes=2026-12"</span> <span class="se">\</span>
+     <span class="nt">-H</span> <span class="s2">"Authorization: Bearer SEU-TOKEN"</span>
+</code></pre></div>
+<blockquote>
+<p>Exemplo de resposta:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"data_referencia"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-12"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"quadro"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"sindicalizado"</span><span class="p">:</span><span class="w"> </span><span class="mi">1248</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"nao_sindicalizado"</span><span class="p">:</span><span class="w"> </span><span class="mi">686</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"opositor"</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"aposentado"</span><span class="p">:</span><span class="w"> </span><span class="mi">122</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"socio_usuario"</span><span class="p">:</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"desfiliacao_sindical"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"desligado"</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pre_cadastro"</span><span class="p">:</span><span class="w"> </span><span class="mi">28</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"taxa_sindicalizacao"</span><span class="p">:</span><span class="w"> </span><span class="mf">63.2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"movimento"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"mes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"filiacoes"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"saidas"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"novas_oposicoes"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"filiacoes_por_tipo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"nova"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"reativacao"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"voltou_apos_oposicao"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"saidas_por_motivo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"inativados"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"desligados"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"opositores"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"desfiliados"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"aposentados"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"socios_usuarios"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"desmarcados"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"outros"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"movimento_desde"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-09"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Devolve só números do quadro social da entidade do usuário, sem nomes nem identificadores de pessoas.</p>
+
+<p>Exige o módulo <strong>Quadro social</strong> do aplicativo ligado na entidade e a permissão de visualizar associados. O <code>GET /v2/app/config</code> informa os dois: <code>modulos</code> contém <code>quadro_social</code> e <code>permissoes.ver_quadro_social</code> é <code>true</code>.</p>
+<h3 id='http-request-16'>HTTP Request</h3>
+<p><code>GET https://webapi.afsys.com.br/v2/app/quadro_social</code></p>
+<h3 id='query-parameters-9'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Exemplo</th>
+<th>Descrição</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>mes</td>
+<td>string</td>
+<td>2026-12</td>
+<td>Mês do movimento, no formato AAAA-MM. Padrão: mês atual no horário de Brasília. Não pode ser posterior ao mês atual</td>
+</tr>
+</tbody></table>
+<h3 id='quem-entra-na-contagem'>Quem entra na contagem</h3>
+<p>Só cadastros ativos e com cadastro completo (<code>cadastrado</code> ou <code>autorizado</code>) ou com pedido de exclusão ou revogação em andamento. Cadastros inativos, pendentes de aprovação, excluídos e revogados ficam de fora.</p>
+
+<p>O usuário com sub-sedes vinculadas vê só os trabalhadores com vínculo admitido em empresa dessas sub-sedes ou em empresa sem sub-sede. Por isso, para ele, <code>desligado</code> e <code>pre_cadastro</code>, que não têm vínculo admitido, ficam em zero. O movimento segue a mesma regra, pela empresa registrada no histórico.</p>
+<h3 id='campos-da-resposta'>Campos da resposta</h3>
+<table><thead>
+<tr>
+<th>Campo</th>
+<th>Descrição</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>data_referencia</td>
+<td>Data de hoje no horário de Brasília (AAAA-MM-DD)</td>
+</tr>
+<tr>
+<td>quadro</td>
+<td>Quantidade de trabalhadores em cada status sindical (veja o campo <code>status_sindical</code> em Associados)</td>
+</tr>
+<tr>
+<td>taxa_sindicalizacao</td>
+<td>Percentual com uma casa decimal: sindicalizados ÷ (sindicalizados + contribuintes + opositores). É <code>0.0</code> quando a soma é zero</td>
+</tr>
+<tr>
+<td>movimento.mes</td>
+<td>Mês do movimento (AAAA-MM)</td>
+</tr>
+<tr>
+<td>movimento.filiacoes</td>
+<td>Pessoas cujo status sindical passou a <code>sindicalizado</code> no mês. É a soma de <code>filiacoes_por_tipo</code></td>
+</tr>
+<tr>
+<td>movimento.saidas</td>
+<td>Pessoas cujo status sindical deixou de ser <code>sindicalizado</code> no mês. É a soma de <code>saidas_por_motivo</code></td>
+</tr>
+<tr>
+<td>movimento.novas_oposicoes</td>
+<td>Pessoas que passaram a opositoras no mês</td>
+</tr>
+<tr>
+<td>movimento.filiacoes_por_tipo</td>
+<td>Filiações separadas pelo status anterior: <code>reativacao</code> (vinha de fora da base, isto é, cadastro reativado), <code>voltou_apos_oposicao</code> (era opositor) e <code>nova</code> (os demais). Todas as chaves vêm sempre, mesmo com zero</td>
+</tr>
+<tr>
+<td>movimento.saidas_por_motivo</td>
+<td>Saídas separadas pelo novo status: <code>inativados</code> (fora da base), <code>desligados</code> (desligado), <code>opositores</code>, <code>desfiliados</code> (desfiliação sindical), <code>aposentados</code>, <code>socios_usuarios</code>, <code>desmarcados</code> (contribuinte) e <code>outros</code> (os demais, como pré-cadastro). Todas as chaves vêm sempre, mesmo com zero</td>
+</tr>
+<tr>
+<td>movimento_desde</td>
+<td>Primeiro mês (AAAA-MM) com histórico de status sindical gravado na entidade, ou <code>null</code></td>
+</tr>
+</tbody></table>
+<h4 id='regra-do-movimento'>Regra do movimento</h4>
+<p>O movimento compara o status sindical anterior e o novo, registrados no histórico. A marcação de sindicalizado sozinha não conta: a mudança só da marcação, sem mudar o status (por exemplo, o vencimento da carta de um opositor ou do evento de um sócio usuário que continuam no mesmo status), não é filiação nem saída. A inativação de um sindicalizado é saída e a reativação é filiação.</p>
+
+<p>Datas usadas:</p>
+
+<ul>
+<li><strong>Filiação:</strong> a data de sindicalização registrada; sem ela, a data em que a mudança foi gravada. Um lançamento retroativo cai no mês da data de sindicalização informada, mesmo que seja anterior a <code>movimento_desde</code>. Na reativação de um cadastro inativo que continua marcado como sindicalizado, o AFSYS troca a data de sindicalização pelo dia da reativação (horário de Brasília), então a reativação conta no mês em que aconteceu. A data anterior fica guardada no histórico do status sindical e na auditoria do cadastro.</li>
+<li><strong>Saída:</strong> a data de inativação (inativados), a de demissão (desligados) ou a de início da carta (opositores). Nos demais motivos, a data em que a mudança foi gravada, porque o histórico de aposentado e de sócio usuário guarda a data da admissão ou do evento, e não a da mudança.</li>
+<li><strong>Nova oposição:</strong> a data de início da carta.</li>
+</ul>
+
+<p>Cada pessoa conta uma vez em cada indicador no mês. Quem teve mais de uma filiação (ou mais de uma saída) no mês entra pelo tipo (ou motivo) da última, de modo que o detalhe soma exatamente o total. Não entram no movimento a reclassificação em lote do status sindical nem a correção de vínculo (vínculo excluído por ter sido lançado errado).</p>
+<h3 id='erros-2'>Erros</h3>
+<table><thead>
+<tr>
+<th>Código</th>
+<th>Situação</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>403</td>
+<td>Token de associado, módulo Quadro social desligado ou usuário sem permissão de visualizar associados</td>
+</tr>
+<tr>
+<td>422</td>
+<td><code>mes</code> fora do formato AAAA-MM ou posterior ao mês atual</td>
+</tr>
+</tbody></table>
 <h1 id='associados-interessados'>Associados Interessados</h1>
 <p>Os associados interessados são pessoas que desejam se associar ao sindicato. Esses recurso gerará um pré-cadastro de associados que poderá aprovado ou reprovado dentro do sistema.</p>
 <h2 id='criar-associado-interessado'>Criar associado interessado</h2>
@@ -2151,7 +2309,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
      <span class="nt">-d</span> <span class="s2">"associado_interessado[cnpj]=12345678901234"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"associado_interessado[carteira_trabalho]="</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"associado_interessado[salario_base]=1200"</span>
-</code></pre></div><h3 id='query-parameters-9'>Query Parameters</h3>
+</code></pre></div><h3 id='query-parameters-10'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2300,7 +2458,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>111111.11</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-16'>HTTP Request</h3>
+<h3 id='http-request-17'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/associado_interessado</code></p>
 <h3 id='campo-status-3'>Campo <code>status</code></h3>
 <table><thead>
@@ -2411,7 +2569,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"auth_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[JWT-TOKEN-ASSOCIADO]"</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='query-parameters-10'>Query Parameters</h3>
+</span></code></pre></div><h3 id='query-parameters-11'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2435,7 +2593,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>Ab123456</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-17'>HTTP Request</h3>
+<h3 id='http-request-18'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/autenticar/associado</code></p>
 <h2 id='consultar-associado-por-login'>Consultar associado por login</h2>
 <blockquote>
@@ -2468,7 +2626,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='query-parameters-11'>Query Parameters</h3>
+</span></code></pre></div><h3 id='query-parameters-12'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2487,7 +2645,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>12345678910</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-18'>HTTP Request</h3>
+<h3 id='http-request-19'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/associado/login</code></p>
 <h3 id='campo-status_cadastro'>Campo <code>status_cadastro</code></h3>
 <table><thead>
@@ -2535,6 +2693,22 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <tr>
 <td>desfiliacao_sindical</td>
 <td>Desfiliação sindical</td>
+</tr>
+<tr>
+<td>aposentado</td>
+<td>Aposentado</td>
+</tr>
+<tr>
+<td>desligado</td>
+<td>Desligado da empresa</td>
+</tr>
+<tr>
+<td>pre_cadastro</td>
+<td>Pré-cadastro</td>
+</tr>
+<tr>
+<td>fora_da_base</td>
+<td>Fora da base (cadastro inativo)</td>
 </tr>
 </tbody></table>
 <h3 id='campo-empresas-status'>Campo <code>empresas[].status</code></h3>
@@ -2668,7 +2842,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
   </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-06-29T18:58:50.000-03:00"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-03-16T12:11:03.000-03:00"</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-19'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-20'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/associado</code></p>
 <h3 id='campo-status-4'>Campo <code>status</code></h3>
 <table><thead>
@@ -2874,9 +3048,9 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="p">},</span><span class="w">
   </span><span class="err">...</span><span class="w">
 </span><span class="p">]</span><span class="w">
-</span></code></pre></div><h3 id='http-request-20'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-21'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/parceiros</code></p>
-<h3 id='query-parameters-12'>Query Parameters</h3>
+<h3 id='query-parameters-13'>Query Parameters</h3>
 <p>Você poderá filtrar os parceiros pelo parâmetro abaixo:</p>
 
 <table><thead>
@@ -2942,9 +3116,9 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
     </span><span class="s2">"http://localhost:3005/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBdFVIIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--86a0b6259f6fe6c0ea47c29252c0151e1dba38b7/eduardo.jpeg"</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-21'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/parceiros/:id</code></p>
-<h3 id='query-parameters-13'>Query Parameters</h3>
+<h3 id='query-parameters-14'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -3059,9 +3233,9 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="p">},</span><span class="w">
   </span><span class="err">...</span><span class="w">
 </span><span class="p">]</span><span class="w">
-</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-23'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/agendas</code></p>
-<h3 id='query-parameters-14'>Query Parameters</h3>
+<h3 id='query-parameters-15'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -3172,7 +3346,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Atendimento de contribuinte (PJ)</td>
 </tr>
 </tbody></table>
-<h2 id='obter-agendamento-por-id'>Obter agendamento por ID</h2><h3 id='http-request-23'>HTTP Request</h3>
+<h2 id='obter-agendamento-por-id'>Obter agendamento por ID</h2><h3 id='http-request-24'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/agendas/123</code></p>
 
 <blockquote>
@@ -3230,7 +3404,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
      <span class="nt">-d</span> <span class="s2">"agenda[horario]=10:30"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"agenda[observacao]=Nada consta"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"agenda[motivo_cancelamento]=Test"</span>
-</code></pre></div><h3 id='http-request-24'>HTTP Request</h3>
+</code></pre></div><h3 id='http-request-25'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/agendas</code></p>
 <h3 id='parametros-e-tipagem-2'>Parâmetros e tipagem</h3>
 <table><thead>
@@ -3363,7 +3537,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="nl">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"José da Silva"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usuario@dominio.com.br"</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='query-parameters-15'>Query Parameters</h3>
+</span></code></pre></div><h3 id='query-parameters-16'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -3382,7 +3556,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Ab123456</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-25'>HTTP Request</h3>
+<h3 id='http-request-26'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/usuarios/verificar</code></p>
 <h1 id='webhooks'>Webhooks</h1>
 <p>Endpoints destinados ao recebimento de notificações de sistemas externos.</p>
@@ -3458,7 +3632,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Conta ou boleto não encontrado a partir do <code>reference_code</code> informado</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-26'>HTTP Request</h3>
+<h3 id='http-request-27'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/webhooks/banking_gateway/:conta_codigo</code></p>
 
       </div>
