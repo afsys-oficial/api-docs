@@ -855,6 +855,7 @@ emissao_inicial     | string  | 01/01/2020 ou 2020-01-01
 emissao_final       | string  | 01/01/2020 ou 2020-01-01
 vencimento_inicial  | string  | 01/01/2020 ou 2020-01-01
 vencimento_final    | string  | 01/01/2020 ou 2020-01-01
+aguardando_banco    | string  | "falta_enviar" ou "aguardando_retorno"
 nosso_numero        | string  | AB0000123456
 seu_numero          | string  | AB0000123456
 \_page              | string  | 1
@@ -883,6 +884,19 @@ vencidos_remessa      | Vencido (boletos registrados e não registrados)
 cancelados            | Cancelado
 negociados            | Negociado
 juridico              | Jurídico
+
+### Boletos aguardando o banco
+
+O parâmetro `aguardando_banco` lista os boletos que ainda não foram confirmados pelo banco:
+
+Valor                | Boletos listados
+---------------------|---------------------------------------------------
+falta_enviar         | Emitidos com valor maior que zero (`E`) e com remessa pendente (`O`), vencidos ou não
+aguardando_retorno   | Remetidos ao banco e aguardando o retorno (`R` e `L`), vencidos ou não
+
+Com esse parâmetro, a lista vem ordenada pelo vencimento mais antigo primeiro (no mesmo vencimento, pelo `id`). Sem ele, a ordem continua do boleto mais novo para o mais antigo. Outro valor devolve `400`. As quantidades batem com as da rota "Boletos aguardando o banco".
+
+Quem não tem permissão para ver valores financeiros recebe os boletos com `valor`, `juros`, `multa`, `desconto` e `valor_pago` vazios.
 
 ### Sigla de status dos boletos
 
@@ -953,6 +967,53 @@ emissao_inicial     | string  | 01/01/2020 ou 2020-01-01
 emissao_final       | string  | 01/01/2020 ou 2020-01-01
 vencimento_inicial  | string  | 01/01/2020 ou 2020-01-01
 vencimento_final    | string  | 01/01/2020 ou 2020-01-01
+
+## Boletos aguardando o banco
+
+> Exemplo de requisição:
+
+```shell
+curl -X GET "https://webapi.afsys.com.br/v2/boletos/aguardando_banco" \
+     -H "Authorization: Bearer SEU-TOKEN"
+```
+
+> Exemplo de resposta:
+
+```json
+{
+  "falta_enviar": {
+    "quantidade": 3,
+    "valor_total": "700.0"
+  },
+  "aguardando_retorno": {
+    "quantidade": 2,
+    "valor_total": "2400.0"
+  }
+}
+```
+
+Quantidade e valor dos boletos que ainda não foram confirmados pelo banco, separados em dois grupos:
+
+- `falta_enviar`: emitidos com valor maior que zero (`E`) e com remessa pendente (`O`). O boleto `O` de valor zero entra na quantidade, sem somar valor.
+- `aguardando_retorno`: remetidos ao banco e aguardando o retorno (`R` e `L`).
+
+Todos os vencimentos entram, inclusive os vencidos. Para listar esses boletos, use o parâmetro `aguardando_banco` em "Listar boletos".
+
+### HTTP Request
+
+`GET https://webapi.afsys.com.br/v2/boletos/aguardando_banco`
+
+### Query Parameters
+
+Parametro           | Tipo    | Exemplo
+------------------- | ------- | ----------------------------------------
+tipo_pagador        | string  | "cliente" (padrão) ou "associado"
+
+Outro valor em `tipo_pagador` devolve `400`.
+
+### Permissões
+
+Exige permissão para consultar boletos (`403` sem ela). Quem não tem permissão para ver valores financeiros recebe `valor_total` como `null` nos dois grupos.
 
 ## Visualizar boleto
 
