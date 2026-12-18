@@ -323,6 +323,9 @@
                     <a href="#totalizador-de-boletos" class="toc-h2 toc-link" data-title="Totalizador de boletos">Totalizador de boletos</a>
                   </li>
                   <li>
+                    <a href="#boletos-aguardando-o-banco-2" class="toc-h2 toc-link" data-title="Boletos aguardando o banco">Boletos aguardando o banco</a>
+                  </li>
+                  <li>
                     <a href="#visualizar-boleto" class="toc-h2 toc-link" data-title="Visualizar boleto">Visualizar boleto</a>
                   </li>
                   <li>
@@ -1632,6 +1635,11 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>01/01/2020 ou 2020-01-01</td>
 </tr>
 <tr>
+<td>aguardando_banco</td>
+<td>string</td>
+<td>&quot;falta_enviar&quot; ou &quot;aguardando_retorno&quot;</td>
+</tr>
+<tr>
 <td>nosso_numero</td>
 <td>string</td>
 <td>AB0000123456</td>
@@ -1730,6 +1738,28 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>Jurídico</td>
 </tr>
 </tbody></table>
+<h3 id='boletos-aguardando-o-banco'>Boletos aguardando o banco</h3>
+<p>O parâmetro <code>aguardando_banco</code> lista os boletos que ainda não foram confirmados pelo banco:</p>
+
+<table><thead>
+<tr>
+<th>Valor</th>
+<th>Boletos listados</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>falta_enviar</td>
+<td>Emitidos com valor maior que zero (<code>E</code>) e com remessa pendente (<code>O</code>), vencidos ou não</td>
+</tr>
+<tr>
+<td>aguardando_retorno</td>
+<td>Remetidos ao banco e aguardando o retorno (<code>R</code> e <code>L</code>), vencidos ou não</td>
+</tr>
+</tbody></table>
+
+<p>Com esse parâmetro, a lista vem ordenada pelo vencimento mais antigo primeiro (no mesmo vencimento, pelo <code>id</code>). Sem ele, a ordem continua do boleto mais novo para o mais antigo. Outro valor devolve <code>400</code>. As quantidades batem com as da rota &quot;Boletos aguardando o banco&quot;.</p>
+
+<p>Quem não tem permissão para ver valores financeiros recebe os boletos com <code>valor</code>, <code>juros</code>, <code>multa</code>, <code>desconto</code> e <code>valor_pago</code> vazios.</p>
 <h3 id='sigla-de-status-dos-boletos'>Sigla de status dos boletos</h3>
 <p>No sistema, os status dos boletos são compostos por uma letra. Logo abaixo você pode conferir o significado de cada letra de status:</p>
 
@@ -1891,6 +1921,55 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>01/01/2020 ou 2020-01-01</td>
 </tr>
 </tbody></table>
+<h2 id='boletos-aguardando-o-banco-2'>Boletos aguardando o banco</h2>
+<blockquote>
+<p>Exemplo de requisição:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET <span class="s2">"https://webapi.afsys.com.br/v2/boletos/aguardando_banco"</span> <span class="se">\</span>
+     <span class="nt">-H</span> <span class="s2">"Authorization: Bearer SEU-TOKEN"</span>
+</code></pre></div>
+<blockquote>
+<p>Exemplo de resposta:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"falta_enviar"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"quantidade"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"valor_total"</span><span class="p">:</span><span class="w"> </span><span class="s2">"700.0"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"aguardando_retorno"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"quantidade"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"valor_total"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2400.0"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Quantidade e valor dos boletos que ainda não foram confirmados pelo banco, separados em dois grupos:</p>
+
+<ul>
+<li><code>falta_enviar</code>: emitidos com valor maior que zero (<code>E</code>) e com remessa pendente (<code>O</code>). O boleto <code>O</code> de valor zero entra na quantidade, sem somar valor.</li>
+<li><code>aguardando_retorno</code>: remetidos ao banco e aguardando o retorno (<code>R</code> e <code>L</code>).</li>
+</ul>
+
+<p>Todos os vencimentos entram, inclusive os vencidos. Para listar esses boletos, use o parâmetro <code>aguardando_banco</code> em &quot;Listar boletos&quot;.</p>
+<h3 id='http-request-13'>HTTP Request</h3>
+<p><code>GET https://webapi.afsys.com.br/v2/boletos/aguardando_banco</code></p>
+<h3 id='query-parameters-7'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Exemplo</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>tipo_pagador</td>
+<td>string</td>
+<td>&quot;cliente&quot; (padrão) ou &quot;associado&quot;</td>
+</tr>
+</tbody></table>
+
+<p>Outro valor em <code>tipo_pagador</code> devolve <code>400</code>.</p>
+<h3 id='permissoes'>Permissões</h3>
+<p>Exige permissão para consultar boletos (<code>403</code> sem ela). Quem não tem permissão para ver valores financeiros recebe <code>valor_total</code> como <code>null</code> nos dois grupos.</p>
 <h2 id='visualizar-boleto'>Visualizar boleto</h2>
 <blockquote>
 <p>Exemplo de requisição:</p>
@@ -1943,7 +2022,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
   </span><span class="p">},</span><span class="w">
   </span><span class="nl">"associado"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-13'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-14'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/boletos/:id</code></p>
 <h2 id='criar-boleto'>Criar boleto</h2>
 <blockquote>
@@ -1958,7 +2037,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
      <span class="nt">-d</span> <span class="s2">"boleto[competencia_mes]=2"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"boleto[competencia_ano]=2020"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"boleto[enviar_email]=false"</span>
-</code></pre></div><h3 id='query-parameters-7'>Query Parameters</h3>
+</code></pre></div><h3 id='query-parameters-8'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2053,7 +2132,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
   </span><span class="p">},</span><span class="w">
   </span><span class="nl">"associado"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-14'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-15'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/boletos</code></p>
 <h2 id='cancelar-boleto'>Cancelar boleto</h2>
 <blockquote>
@@ -2108,7 +2187,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
   </span><span class="p">},</span><span class="w">
   </span><span class="nl">"associado"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='query-parameters-8'>Query Parameters</h3>
+</span></code></pre></div><h3 id='query-parameters-9'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2122,7 +2201,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>Boleto com problema</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-15'>HTTP Request</h3>
+<h3 id='http-request-16'>HTTP Request</h3>
 <p><code>PATCH https://webapi.afsys.com.br/v2/boletos/:id/cancelar</code></p>
 <h1 id='aplicativo-do-gestor'>Aplicativo do gestor</h1>
 <p>Rotas usadas pelo aplicativo do gestor do sindicato. São exclusivas para usuários do sistema: o token de associado recebe <code>403</code>.</p>
@@ -2176,9 +2255,9 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <p>Devolve só números do quadro social da entidade do usuário, sem nomes nem identificadores de pessoas.</p>
 
 <p>Exige o módulo <strong>Quadro social</strong> do aplicativo ligado na entidade e a permissão de visualizar associados. O <code>GET /v2/app/config</code> informa os dois: <code>modulos</code> contém <code>quadro_social</code> e <code>permissoes.ver_quadro_social</code> é <code>true</code>.</p>
-<h3 id='http-request-16'>HTTP Request</h3>
+<h3 id='http-request-17'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/app/quadro_social</code></p>
-<h3 id='query-parameters-9'>Query Parameters</h3>
+<h3 id='query-parameters-10'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2309,7 +2388,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
      <span class="nt">-d</span> <span class="s2">"associado_interessado[cnpj]=12345678901234"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"associado_interessado[carteira_trabalho]="</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"associado_interessado[salario_base]=1200"</span>
-</code></pre></div><h3 id='query-parameters-10'>Query Parameters</h3>
+</code></pre></div><h3 id='query-parameters-11'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2458,7 +2537,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>111111.11</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-17'>HTTP Request</h3>
+<h3 id='http-request-18'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/associado_interessado</code></p>
 <h3 id='campo-status-3'>Campo <code>status</code></h3>
 <table><thead>
@@ -2569,7 +2648,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"auth_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[JWT-TOKEN-ASSOCIADO]"</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='query-parameters-11'>Query Parameters</h3>
+</span></code></pre></div><h3 id='query-parameters-12'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2593,7 +2672,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>Ab123456</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-18'>HTTP Request</h3>
+<h3 id='http-request-19'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/autenticar/associado</code></p>
 <h2 id='consultar-associado-por-login'>Consultar associado por login</h2>
 <blockquote>
@@ -2626,7 +2705,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='query-parameters-12'>Query Parameters</h3>
+</span></code></pre></div><h3 id='query-parameters-13'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -2645,7 +2724,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>12345678910</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-19'>HTTP Request</h3>
+<h3 id='http-request-20'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/associado/login</code></p>
 <h3 id='campo-status_cadastro'>Campo <code>status_cadastro</code></h3>
 <table><thead>
@@ -2842,7 +2921,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
   </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-06-29T18:58:50.000-03:00"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-03-16T12:11:03.000-03:00"</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-20'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-21'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/associado</code></p>
 <h3 id='campo-status-4'>Campo <code>status</code></h3>
 <table><thead>
@@ -3048,9 +3127,9 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="p">},</span><span class="w">
   </span><span class="err">...</span><span class="w">
 </span><span class="p">]</span><span class="w">
-</span></code></pre></div><h3 id='http-request-21'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/parceiros</code></p>
-<h3 id='query-parameters-13'>Query Parameters</h3>
+<h3 id='query-parameters-14'>Query Parameters</h3>
 <p>Você poderá filtrar os parceiros pelo parâmetro abaixo:</p>
 
 <table><thead>
@@ -3116,9 +3195,9 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
     </span><span class="s2">"http://localhost:3005/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBdFVIIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--86a0b6259f6fe6c0ea47c29252c0151e1dba38b7/eduardo.jpeg"</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-23'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/parceiros/:id</code></p>
-<h3 id='query-parameters-14'>Query Parameters</h3>
+<h3 id='query-parameters-15'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -3233,9 +3312,9 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="p">},</span><span class="w">
   </span><span class="err">...</span><span class="w">
 </span><span class="p">]</span><span class="w">
-</span></code></pre></div><h3 id='http-request-23'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-24'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/agendas</code></p>
-<h3 id='query-parameters-15'>Query Parameters</h3>
+<h3 id='query-parameters-16'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -3346,7 +3425,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Atendimento de contribuinte (PJ)</td>
 </tr>
 </tbody></table>
-<h2 id='obter-agendamento-por-id'>Obter agendamento por ID</h2><h3 id='http-request-24'>HTTP Request</h3>
+<h2 id='obter-agendamento-por-id'>Obter agendamento por ID</h2><h3 id='http-request-25'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/agendas/123</code></p>
 
 <blockquote>
@@ -3404,7 +3483,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
      <span class="nt">-d</span> <span class="s2">"agenda[horario]=10:30"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"agenda[observacao]=Nada consta"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"agenda[motivo_cancelamento]=Test"</span>
-</code></pre></div><h3 id='http-request-25'>HTTP Request</h3>
+</code></pre></div><h3 id='http-request-26'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/agendas</code></p>
 <h3 id='parametros-e-tipagem-2'>Parâmetros e tipagem</h3>
 <table><thead>
@@ -3537,7 +3616,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="nl">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"José da Silva"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usuario@dominio.com.br"</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='query-parameters-16'>Query Parameters</h3>
+</span></code></pre></div><h3 id='query-parameters-17'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parametro</th>
@@ -3556,7 +3635,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Ab123456</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-26'>HTTP Request</h3>
+<h3 id='http-request-27'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/usuarios/verificar</code></p>
 <h1 id='webhooks'>Webhooks</h1>
 <p>Endpoints destinados ao recebimento de notificações de sistemas externos.</p>
@@ -3632,7 +3711,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Conta ou boleto não encontrado a partir do <code>reference_code</code> informado</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-27'>HTTP Request</h3>
+<h3 id='http-request-28'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/webhooks/banking_gateway/:conta_codigo</code></p>
 
       </div>
