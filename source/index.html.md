@@ -1227,6 +1227,102 @@ motivo_cancelamento   | text    | Boleto com problema
 
 Rotas usadas pelo aplicativo do gestor do sindicato. São exclusivas para usuários do sistema: o token de associado recebe `403`.
 
+## Configuração do aplicativo
+
+> Exemplo de requisição:
+
+```shell
+curl -X GET "https://webapi.afsys.com.br/v2/app/config" \
+     -H "Authorization: Bearer SEU-TOKEN"
+```
+
+> Exemplo de resposta:
+
+```json
+{
+  "usuario": {
+    "id": 2,
+    "nome": "Maria Gestora",
+    "email": "maria.gestora@example.com",
+    "quantidade_de_contas": 2
+  },
+  "conta": {
+    "id": 1,
+    "permalink": "sindicato-exemplo",
+    "nome": "Sindicato Exemplo",
+    "logo_url": "https://app.afsys.com.br/rails/active_storage/representations/redirect/.../logo.png",
+    "logo_fundo_branco": true,
+    "tipo_competencia": "mensal"
+  },
+  "tema": {
+    "nome": "padrao",
+    "cor_primaria": "#243c5a",
+    "cor_secundaria": "#1f2d4f",
+    "cor_marca": "#1f2d4f"
+  },
+  "modulos": ["gestao", "gerar_boleto", "quadro_social"],
+  "permissoes": {
+    "ver_valores": true,
+    "consultar_boletos": true,
+    "gerar_boleto": true,
+    "cobrar": false,
+    "ver_quadro_social": true
+  },
+  "suporte": {
+    "whatsapp": "(99) 9 9132-2358",
+    "whatsapp_url": "https://wa.me/5599991322358",
+    "email": "suporte@afsys.com.br"
+  }
+}
+```
+
+Devolve o que o aplicativo precisa para montar as telas do usuário do token: quem ele é, a entidade em que está, as cores, os módulos contratados e o que o perfil dele permite fazer.
+
+Tudo vem da entidade atual do usuário. A rota não aceita entidade por parâmetro: um `conta_id` enviado é ignorado. Quando o usuário troca de entidade no sistema, a próxima consulta já traz a nova.
+
+Uma função do aplicativo só deve aparecer quando o módulo estiver em `modulos` **e** a permissão correspondente for `true`.
+
+### HTTP Request
+
+`GET https://webapi.afsys.com.br/v2/app/config`
+
+### Campos da resposta
+
+Campo | Tipo | Descrição
+----- | ---- | ---------
+usuario.id | integer | Identificador do usuário do token
+usuario.nome | string | Nome do usuário
+usuario.email | string | E-mail de login do próprio usuário. A resposta não traz e-mail, documento, telefone nem endereço da entidade
+usuario.quantidade_de_contas | integer | Quantas entidades o usuário acessa: as vinculadas a ele mais a atual, sem repetir. Só o número; a lista não vem nesta rota
+conta.id | integer | Identificador da entidade atual
+conta.permalink | string | Endereço da entidade no portal
+conta.nome | string | Nome da entidade no portal
+conta.logo_url | string, null | Logo da entidade em tamanho reduzido. `null` quando não há logo
+conta.logo_fundo_branco | boolean | Se a logo deve ser mostrada sobre fundo branco
+conta.tipo_competencia | string | `mensal` ou `anual`
+tema.nome | string | Nome do tema do portal, ou `padrao`
+tema.cor_primaria | string | Cor principal, em hexadecimal
+tema.cor_secundaria | string | Cor secundária, em hexadecimal
+tema.cor_marca | string | Cor da marca, em hexadecimal
+modulos | array | Módulos do aplicativo ligados na entidade: `gestao`, `gerar_boleto`, `cobrar`, `chat` e `quadro_social`
+permissoes.ver_valores | boolean | Pode ver valores financeiros
+permissoes.consultar_boletos | boolean | Pode consultar boletos
+permissoes.gerar_boleto | boolean | Pode gerar boletos
+permissoes.cobrar | boolean | Pode cobrar
+permissoes.ver_quadro_social | boolean | Pode ver o quadro social
+suporte.whatsapp | string | WhatsApp do suporte da AFSYS, para exibição
+suporte.whatsapp_url | string | Endereço para abrir a conversa no WhatsApp
+suporte.email | string | E-mail do suporte da AFSYS
+
+Os contatos do suporte são os mesmos para todas as entidades. O aplicativo pode guardá-los no aparelho para usar antes do login.
+
+### Erros
+
+Código | Quando
+------ | ------
+401 | Sem token, ou token inválido ou vencido
+403 | Token de associado
+
 ## Quadro social
 
 > Exemplo de requisição:
