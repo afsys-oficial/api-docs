@@ -340,6 +340,9 @@
             <a href="#aplicativo-do-gestor" class="toc-h1 toc-link" data-title="Aplicativo do gestor">Aplicativo do gestor</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#configuracao-do-aplicativo" class="toc-h2 toc-link" data-title="Configuração do aplicativo">Configuração do aplicativo</a>
+                  </li>
+                  <li>
                     <a href="#quadro-social" class="toc-h2 toc-link" data-title="Quadro social">Quadro social</a>
                   </li>
               </ul>
@@ -2205,6 +2208,201 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <p><code>PATCH https://webapi.afsys.com.br/v2/boletos/:id/cancelar</code></p>
 <h1 id='aplicativo-do-gestor'>Aplicativo do gestor</h1>
 <p>Rotas usadas pelo aplicativo do gestor do sindicato. São exclusivas para usuários do sistema: o token de associado recebe <code>403</code>.</p>
+<h2 id='configuracao-do-aplicativo'>Configuração do aplicativo</h2>
+<blockquote>
+<p>Exemplo de requisição:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET <span class="s2">"https://webapi.afsys.com.br/v2/app/config"</span> <span class="se">\</span>
+     <span class="nt">-H</span> <span class="s2">"Authorization: Bearer SEU-TOKEN"</span>
+</code></pre></div>
+<blockquote>
+<p>Exemplo de resposta:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"usuario"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Maria Gestora"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"maria.gestora@example.com"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"quantidade_de_contas"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"conta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"permalink"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sindicato-exemplo"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sindicato Exemplo"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"logo_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.afsys.com.br/rails/active_storage/blobs/redirect/.../logo.png"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"logo_fundo_branco"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"tipo_competencia"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mensal"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"tema"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"padrao"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cor_primaria"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#243c5a"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cor_secundaria"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#1f2d4f"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cor_marca"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#1f2d4f"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"modulos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gestao"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gerar_boleto"</span><span class="p">,</span><span class="w"> </span><span class="s2">"quadro_social"</span><span class="p">],</span><span class="w">
+  </span><span class="nl">"permissoes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"ver_valores"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"consultar_boletos"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"gerar_boleto"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cobrar"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ver_quadro_social"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"suporte"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"whatsapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(99) 9 9132-2358"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"whatsapp_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://wa.me/5599991322358"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"suporte@afsys.com.br"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Devolve o que o aplicativo precisa para montar as telas do usuário do token: quem ele é, a entidade em que está, as cores, os módulos contratados e o que o perfil dele permite fazer.</p>
+
+<p>Tudo vem da entidade atual do usuário. A rota não aceita entidade por parâmetro: um <code>conta_id</code> enviado é ignorado. Quando o usuário troca de entidade no sistema, a próxima consulta já traz a nova.</p>
+
+<p>Uma função do aplicativo só deve aparecer quando o módulo estiver em <code>modulos</code> <strong>e</strong> a permissão correspondente for <code>true</code>.</p>
+<h3 id='http-request-17'>HTTP Request</h3>
+<p><code>GET https://webapi.afsys.com.br/v2/app/config</code></p>
+<h3 id='campos-da-resposta'>Campos da resposta</h3>
+<table><thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>usuario.id</td>
+<td>integer</td>
+<td>Identificador do usuário do token</td>
+</tr>
+<tr>
+<td>usuario.nome</td>
+<td>string</td>
+<td>Nome do usuário</td>
+</tr>
+<tr>
+<td>usuario.email</td>
+<td>string</td>
+<td>E-mail de login do próprio usuário. A resposta não traz e-mail, documento, telefone nem endereço da entidade</td>
+</tr>
+<tr>
+<td>usuario.quantidade_de_contas</td>
+<td>integer</td>
+<td>Quantas entidades o usuário acessa: as vinculadas a ele que estão ativas, mais a atual, sem repetir. Entidade desativada não conta. Só o número; a lista não vem nesta rota</td>
+</tr>
+<tr>
+<td>conta.id</td>
+<td>integer</td>
+<td>Identificador da entidade atual</td>
+</tr>
+<tr>
+<td>conta.permalink</td>
+<td>string</td>
+<td>Endereço da entidade no portal</td>
+</tr>
+<tr>
+<td>conta.nome</td>
+<td>string</td>
+<td>Nome da entidade no portal</td>
+</tr>
+<tr>
+<td>conta.logo_url</td>
+<td>string, null</td>
+<td>Endereço do arquivo original da logo do portal da entidade, no tamanho em que foi enviado. <code>null</code> quando não há logo</td>
+</tr>
+<tr>
+<td>conta.logo_fundo_branco</td>
+<td>boolean</td>
+<td>Se a logo deve ser mostrada sobre fundo branco</td>
+</tr>
+<tr>
+<td>conta.tipo_competencia</td>
+<td>string</td>
+<td><code>mensal</code> ou <code>anual</code></td>
+</tr>
+<tr>
+<td>tema.nome</td>
+<td>string</td>
+<td>Nome do tema do portal, ou <code>padrao</code></td>
+</tr>
+<tr>
+<td>tema.cor_primaria</td>
+<td>string</td>
+<td>Cor principal, em hexadecimal</td>
+</tr>
+<tr>
+<td>tema.cor_secundaria</td>
+<td>string</td>
+<td>Cor secundária, em hexadecimal</td>
+</tr>
+<tr>
+<td>tema.cor_marca</td>
+<td>string</td>
+<td>Cor da marca, em hexadecimal</td>
+</tr>
+<tr>
+<td>modulos</td>
+<td>array</td>
+<td>Módulos do aplicativo ligados na entidade: <code>gestao</code>, <code>gerar_boleto</code>, <code>cobrar</code>, <code>chat</code> e <code>quadro_social</code></td>
+</tr>
+<tr>
+<td>permissoes.ver_valores</td>
+<td>boolean</td>
+<td>Pode ver valores financeiros</td>
+</tr>
+<tr>
+<td>permissoes.consultar_boletos</td>
+<td>boolean</td>
+<td>Pode consultar boletos</td>
+</tr>
+<tr>
+<td>permissoes.gerar_boleto</td>
+<td>boolean</td>
+<td>Pode gerar boletos</td>
+</tr>
+<tr>
+<td>permissoes.cobrar</td>
+<td>boolean</td>
+<td>Pode cobrar</td>
+</tr>
+<tr>
+<td>permissoes.ver_quadro_social</td>
+<td>boolean</td>
+<td>Pode ver o quadro social</td>
+</tr>
+<tr>
+<td>suporte.whatsapp</td>
+<td>string</td>
+<td>WhatsApp do suporte da AFSYS, para exibição</td>
+</tr>
+<tr>
+<td>suporte.whatsapp_url</td>
+<td>string</td>
+<td>Endereço para abrir a conversa no WhatsApp</td>
+</tr>
+<tr>
+<td>suporte.email</td>
+<td>string</td>
+<td>E-mail do suporte da AFSYS</td>
+</tr>
+</tbody></table>
+
+<p>Os contatos do suporte são os mesmos para todas as entidades. O aplicativo pode guardá-los no aparelho para usar antes do login.</p>
+<h3 id='erros-2'>Erros</h3>
+<table><thead>
+<tr>
+<th>Código</th>
+<th>Quando</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>401</td>
+<td>Sem token, ou token inválido ou vencido. Também com token válido quando o usuário está bloqueado ou desativado, a entidade dele está desativada, o acesso está fora do horário permitido para o usuário ou ele usa verificação em duas etapas, que a API ainda não aceita. A mensagem da resposta diz o motivo</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Token de associado</td>
+</tr>
+</tbody></table>
 <h2 id='quadro-social'>Quadro social</h2>
 <blockquote>
 <p>Exemplo de requisição:</p>
@@ -2255,7 +2453,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <p>Devolve só números do quadro social da entidade do usuário, sem nomes nem identificadores de pessoas.</p>
 
 <p>Exige o módulo <strong>Quadro social</strong> do aplicativo ligado na entidade e a permissão de visualizar associados. O <code>GET /v2/app/config</code> informa os dois: <code>modulos</code> contém <code>quadro_social</code> e <code>permissoes.ver_quadro_social</code> é <code>true</code>.</p>
-<h3 id='http-request-17'>HTTP Request</h3>
+<h3 id='http-request-18'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/app/quadro_social</code></p>
 <h3 id='query-parameters-10'>Query Parameters</h3>
 <table><thead>
@@ -2277,7 +2475,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <p>Só cadastros ativos e com cadastro completo (<code>cadastrado</code> ou <code>autorizado</code>) ou com pedido de exclusão ou revogação em andamento. Cadastros inativos, pendentes de aprovação, excluídos e revogados ficam de fora.</p>
 
 <p>O usuário com sub-sedes vinculadas vê só os trabalhadores com vínculo admitido em empresa dessas sub-sedes ou em empresa sem sub-sede. Por isso, para ele, <code>desligado</code> e <code>pre_cadastro</code>, que não têm vínculo admitido, ficam em zero. O movimento segue a mesma regra, pela empresa registrada no histórico.</p>
-<h3 id='campos-da-resposta'>Campos da resposta</h3>
+<h3 id='campos-da-resposta-2'>Campos da resposta</h3>
 <table><thead>
 <tr>
 <th>Campo</th>
@@ -2337,7 +2535,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 </ul>
 
 <p>Cada pessoa conta uma vez em cada indicador no mês. Quem teve mais de uma filiação (ou mais de uma saída) no mês entra pelo tipo (ou motivo) da última, de modo que o detalhe soma exatamente o total. Não entram no movimento a reclassificação em lote do status sindical nem a correção de vínculo (vínculo excluído por ter sido lançado errado).</p>
-<h3 id='erros-2'>Erros</h3>
+<h3 id='erros-3'>Erros</h3>
 <table><thead>
 <tr>
 <th>Código</th>
@@ -2537,7 +2735,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>111111.11</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-18'>HTTP Request</h3>
+<h3 id='http-request-19'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/associado_interessado</code></p>
 <h3 id='campo-status-3'>Campo <code>status</code></h3>
 <table><thead>
@@ -2672,7 +2870,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>Ab123456</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-19'>HTTP Request</h3>
+<h3 id='http-request-20'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/autenticar/associado</code></p>
 <h2 id='consultar-associado-por-login'>Consultar associado por login</h2>
 <blockquote>
@@ -2724,7 +2922,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <td>12345678910</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-20'>HTTP Request</h3>
+<h3 id='http-request-21'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/associado/login</code></p>
 <h3 id='campo-status_cadastro'>Campo <code>status_cadastro</code></h3>
 <table><thead>
@@ -2921,7 +3119,7 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
   </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-06-29T18:58:50.000-03:00"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-03-16T12:11:03.000-03:00"</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-21'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/associado</code></p>
 <h3 id='campo-status-4'>Campo <code>status</code></h3>
 <table><thead>
@@ -3127,7 +3325,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="p">},</span><span class="w">
   </span><span class="err">...</span><span class="w">
 </span><span class="p">]</span><span class="w">
-</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-23'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/parceiros</code></p>
 <h3 id='query-parameters-14'>Query Parameters</h3>
 <p>Você poderá filtrar os parceiros pelo parâmetro abaixo:</p>
@@ -3195,7 +3393,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
     </span><span class="s2">"http://localhost:3005/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBdFVIIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--86a0b6259f6fe6c0ea47c29252c0151e1dba38b7/eduardo.jpeg"</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-23'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-24'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/parceiros/:id</code></p>
 <h3 id='query-parameters-15'>Query Parameters</h3>
 <table><thead>
@@ -3312,7 +3510,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
   </span><span class="p">},</span><span class="w">
   </span><span class="err">...</span><span class="w">
 </span><span class="p">]</span><span class="w">
-</span></code></pre></div><h3 id='http-request-24'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-25'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/agendas</code></p>
 <h3 id='query-parameters-16'>Query Parameters</h3>
 <table><thead>
@@ -3425,7 +3623,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Atendimento de contribuinte (PJ)</td>
 </tr>
 </tbody></table>
-<h2 id='obter-agendamento-por-id'>Obter agendamento por ID</h2><h3 id='http-request-25'>HTTP Request</h3>
+<h2 id='obter-agendamento-por-id'>Obter agendamento por ID</h2><h3 id='http-request-26'>HTTP Request</h3>
 <p><code>GET https://webapi.afsys.com.br/v2/agendas/123</code></p>
 
 <blockquote>
@@ -3483,7 +3681,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
      <span class="nt">-d</span> <span class="s2">"agenda[horario]=10:30"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"agenda[observacao]=Nada consta"</span> <span class="se">\</span>
      <span class="nt">-d</span> <span class="s2">"agenda[motivo_cancelamento]=Test"</span>
-</code></pre></div><h3 id='http-request-26'>HTTP Request</h3>
+</code></pre></div><h3 id='http-request-27'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/agendas</code></p>
 <h3 id='parametros-e-tipagem-2'>Parâmetros e tipagem</h3>
 <table><thead>
@@ -3635,7 +3833,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Ab123456</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-27'>HTTP Request</h3>
+<h3 id='http-request-28'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/usuarios/verificar</code></p>
 <h1 id='webhooks'>Webhooks</h1>
 <p>Endpoints destinados ao recebimento de notificações de sistemas externos.</p>
@@ -3711,7 +3909,7 @@ Em registros mais antigos o campo <code>tipo_vinculo</code> pode estar armazenad
 <td>Conta ou boleto não encontrado a partir do <code>reference_code</code> informado</td>
 </tr>
 </tbody></table>
-<h3 id='http-request-28'>HTTP Request</h3>
+<h3 id='http-request-29'>HTTP Request</h3>
 <p><code>POST https://webapi.afsys.com.br/v2/webhooks/banking_gateway/:conta_codigo</code></p>
 
       </div>
