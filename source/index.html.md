@@ -1250,7 +1250,7 @@ curl -X GET "https://webapi.afsys.com.br/v2/app/config" \
     "id": 1,
     "permalink": "sindicato-exemplo",
     "nome": "Sindicato Exemplo",
-    "logo_url": "https://app.afsys.com.br/rails/active_storage/representations/redirect/.../logo.png",
+    "logo_url": "https://app.afsys.com.br/rails/active_storage/blobs/redirect/.../logo.png",
     "logo_fundo_branco": true,
     "tipo_competencia": "mensal"
   },
@@ -1293,11 +1293,11 @@ Campo | Tipo | Descrição
 usuario.id | integer | Identificador do usuário do token
 usuario.nome | string | Nome do usuário
 usuario.email | string | E-mail de login do próprio usuário. A resposta não traz e-mail, documento, telefone nem endereço da entidade
-usuario.quantidade_de_contas | integer | Quantas entidades o usuário acessa: as vinculadas a ele mais a atual, sem repetir. Só o número; a lista não vem nesta rota
+usuario.quantidade_de_contas | integer | Quantas entidades o usuário acessa: as vinculadas a ele que estão ativas, mais a atual, sem repetir. Entidade desativada não conta. Só o número; a lista não vem nesta rota
 conta.id | integer | Identificador da entidade atual
 conta.permalink | string | Endereço da entidade no portal
 conta.nome | string | Nome da entidade no portal
-conta.logo_url | string, null | Logo da entidade em tamanho reduzido. `null` quando não há logo
+conta.logo_url | string, null | Endereço do arquivo original da logo do portal da entidade, no tamanho em que foi enviado. `null` quando não há logo
 conta.logo_fundo_branco | boolean | Se a logo deve ser mostrada sobre fundo branco
 conta.tipo_competencia | string | `mensal` ou `anual`
 tema.nome | string | Nome do tema do portal, ou `padrao`
@@ -1320,7 +1320,7 @@ Os contatos do suporte são os mesmos para todas as entidades. O aplicativo pode
 
 Código | Quando
 ------ | ------
-401 | Sem token, ou token inválido ou vencido
+401 | Sem token, ou token inválido ou vencido. Também com token válido quando o usuário está bloqueado ou desativado, a entidade dele está desativada, o acesso está fora do horário permitido para o usuário ou ele usa verificação em duas etapas, que a API ainda não aceita. A mensagem da resposta diz o motivo
 403 | Token de associado
 
 ## Quadro social
