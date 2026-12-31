@@ -1427,6 +1427,145 @@ Código | Situação
 403    | Token de associado, módulo Quadro social desligado ou usuário sem permissão de visualizar associados
 422    | `mes` fora do formato AAAA-MM ou posterior ao mês atual
 
+## Avisos
+
+> Exemplo de requisição:
+
+```shell
+curl -X GET "https://webapi.afsys.com.br/v2/app/avisos?situacao=nao_lidos&_page=1&_limit=20" \
+     -H "Authorization: Bearer SEU-TOKEN"
+```
+
+> Exemplo de resposta (o total vem no cabeçalho `X-Total-Count`):
+
+```json
+[
+  {
+    "id": 9,
+    "codigo": "M003.2026",
+    "titulo": "Recibo de quitação de boletos",
+    "tipo": "melhoria",
+    "publicado_em": "2026-08-19T14:59:00.000-03:00",
+    "resumo": "Agora é possível emitir o recibo de quitação diretamente na tela do boleto...",
+    "lido": false,
+    "lido_em": null,
+    "interesse": false,
+    "interesse_em": null,
+    "pode_ter_interesse": false,
+    "quantidade_de_anexos": 1
+  }
+]
+```
+
+Avisos da AFSYS para os usuários dos sindicatos: novidades, melhorias, correções e instabilidades. São os mesmos avisos que aparecem no sistema, com as mesmas regras de quem vê cada um.
+
+O usuário vê os avisos publicados para todos e os direcionados ao cargo dele. Rascunhos nunca aparecem. A equipe AFSYS vê todos os publicados, e a quantidade de não lidos dela é sempre `0`, como no sistema.
+
+Leitura e interesse são sempre os do próprio usuário do token. A resposta não traz quem mais leu, os totais nem os cargos de destino.
+
+### Rotas
+
+Rota | O que faz
+---- | ---------
+`GET /v2/app/avisos` | Lista os avisos, do mais recente ao mais antigo, com paginação
+`GET /v2/app/avisos/nao_lidos` | Quantidade de avisos não lidos, para o número no sino
+`GET /v2/app/avisos/:id` | O aviso completo. Abrir o aviso **não** o marca como lido
+`POST /v2/app/avisos/:id/leitura` | Marca como lido. Repetir não dá erro nem duplica
+`DELETE /v2/app/avisos/:id/leitura` | Marca como não lido
+`POST /v2/app/avisos/:id/interesse` | Registra interesse. Só em aviso do tipo `novo`. Repetir não dá erro nem duplica
+`DELETE /v2/app/avisos/:id/interesse` | Remove o interesse
+
+### Query Parameters da lista
+
+Parametro | Tipo    | Exemplo   | Descrição
+--------- | ------- | --------- | ------------------------------------------------------------------
+situacao  | string  | nao_lidos | `nao_lidos` ou `todos`. Padrão: `todos`
+tipo      | string  | novo      | `novo`, `melhoria`, `correcao` ou `instabilidade`
+_page     | integer | 1         | Página. Padrão: 1
+_limit    | integer | 20        | Avisos por página. Padrão: 30, máximo: 100
+
+### Campos da lista
+
+Campo | Tipo | Descrição
+----- | ---- | ---------
+id | integer | Identificador do aviso
+codigo | string | Código do aviso, como no sistema: letra do tipo (N, M, C ou I), número sequencial no ano e ano. Exemplo: `N001.2026`
+titulo | string | Título
+tipo | string | `novo`, `melhoria`, `correcao` ou `instabilidade`
+publicado_em | string | Data e hora da publicação (ISO 8601)
+resumo | string | Começo do texto, sem formatação, com até 160 caracteres
+lido | boolean | Se o usuário já leu
+lido_em | string, null | Quando o usuário marcou como lido
+interesse | boolean | Se o usuário registrou interesse
+interesse_em | string, null | Quando o usuário registrou interesse
+pode_ter_interesse | boolean | `true` só nos avisos do tipo `novo`
+quantidade_de_anexos | integer | Quantos anexos o aviso tem
+
+### Aviso completo
+
+> Exemplo de resposta de `GET /v2/app/avisos/6`:
+
+```json
+{
+  "id": 6,
+  "codigo": "N002.2026",
+  "titulo": "Novo módulo: Posição da Cobrança",
+  "tipo": "novo",
+  "publicado_em": "2026-06-23T00:36:11.000-03:00",
+  "resumo": "O módulo Posição da Cobrança foi criado para permitir que o sindicato registre...",
+  "lido": false,
+  "lido_em": null,
+  "interesse": false,
+  "interesse_em": null,
+  "pode_ter_interesse": true,
+  "quantidade_de_anexos": 1,
+  "descricao_html": "<h2>Novo módulo: Posição da Cobrança</h2><p>O módulo <strong>Posição da Cobrança</strong> ...</p><img src=\"https://afsys.com.br/imagens/avisos/image.png\" alt=\"Tela de cadastro da empresa\">",
+  "descricao_texto": "Novo módulo: Posição da Cobrança\n\nO módulo Posição da Cobrança ...",
+  "anexos": [
+    {
+      "nome": "image.png",
+      "tipo": "image/png",
+      "tamanho": 84956,
+      "url": "https://app.afsys.com.br/rails/active_storage/blobs/redirect/.../image.png"
+    }
+  ]
+}
+```
+
+Traz os campos da lista e mais:
+
+Campo | Tipo | Descrição
+----- | ---- | ---------
+descricao_html | string | Texto do aviso em HTML simplificado para o aplicativo. Só vêm títulos, parágrafos, listas, negrito, itálico, citações, links e imagens. Não vem estilo, classe, script nem tabela (o texto das células continua). Links e imagens só com endereço `https://`: link com outro endereço vira texto, e imagem com outro endereço é retirada
+descricao_texto | string | O mesmo texto sem formatação, com linhas em branco entre os parágrafos e `•` nos itens de lista
+anexos | array | Arquivos do aviso (imagens e PDF): `nome`, `tipo`, `tamanho` em bytes e `url`
+
+### Respostas das marcações
+
+> Exemplo de resposta de `POST /v2/app/avisos/9/leitura`:
+
+```json
+{ "id": 9, "lido": true, "lido_em": "2026-12-29T10:15:00.000-03:00", "nao_lidos": 4 }
+```
+
+> Exemplo de resposta de `POST /v2/app/avisos/8/interesse`:
+
+```json
+{ "id": 8, "interesse": true, "interesse_em": "2026-12-29T10:16:00.000-03:00" }
+```
+
+A leitura devolve também `nao_lidos`, a quantidade nova de não lidos, para o aplicativo atualizar o sino sem outra chamada. Ao marcar como não lido, `lido` vem `false` e `lido_em` vem `null`. Ao remover o interesse, `interesse` vem `false` e `interesse_em` vem `null`.
+
+### Erros
+
+Código | Quando
+------ | ------
+400 | `situacao` ou `tipo` com valor desconhecido
+401 | Sem token, ou token inválido ou vencido, como na Configuração do aplicativo
+403 | Token de associado
+404 | Aviso inexistente, rascunho ou direcionado a outro cargo
+422 | Interesse em aviso que não é do tipo `novo`. A resposta traz `"codigo": "interesse_somente_em_novidade"`
+
 # Associados Interessados
 
 Os associados interessados são pessoas que desejam se associar ao sindicato. Esses recurso gerará um pré-cadastro de associados que poderá aprovado ou reprovado dentro do sistema.
