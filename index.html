@@ -345,6 +345,9 @@
                   <li>
                     <a href="#quadro-social" class="toc-h2 toc-link" data-title="Quadro social">Quadro social</a>
                   </li>
+                  <li>
+                    <a href="#avisos" class="toc-h2 toc-link" data-title="Avisos">Avisos</a>
+                  </li>
               </ul>
           </li>
           <li>
@@ -2549,6 +2552,273 @@ A exclusão remove também os boletos, acordos, atendimentos, caixas, contas fin
 <tr>
 <td>422</td>
 <td><code>mes</code> fora do formato AAAA-MM ou posterior ao mês atual</td>
+</tr>
+</tbody></table>
+<h2 id='avisos'>Avisos</h2>
+<blockquote>
+<p>Exemplo de requisição:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> GET <span class="s2">"https://webapi.afsys.com.br/v2/app/avisos?situacao=nao_lidos&amp;_page=1&amp;_limit=20"</span> <span class="se">\</span>
+     <span class="nt">-H</span> <span class="s2">"Authorization: Bearer SEU-TOKEN"</span>
+</code></pre></div>
+<blockquote>
+<p>Exemplo de resposta (o total vem no cabeçalho <code>X-Total-Count</code>):</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">[</span><span class="w">
+  </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"codigo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"M003.2026"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"titulo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Recibo de quitação de boletos"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"melhoria"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"publicado_em"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-08-19T14:59:00.000-03:00"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"resumo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Agora é possível emitir o recibo de quitação diretamente na tela do boleto..."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"lido"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"lido_em"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"interesse"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"interesse_em"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pode_ter_interesse"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"quantidade_de_anexos"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre></div>
+<p>Avisos da AFSYS para os usuários dos sindicatos: novidades, melhorias, correções e instabilidades. São os mesmos avisos que aparecem no sistema, com as mesmas regras de quem vê cada um.</p>
+
+<p>O usuário vê os avisos publicados para todos e os direcionados ao cargo dele. Rascunhos nunca aparecem. A equipe AFSYS vê todos os publicados, e a quantidade de não lidos dela é sempre <code>0</code>, como no sistema. Para ela, <code>situacao=nao_lidos</code> lista os avisos que ela ainda não leu, mas <code>quantidade</code> e o <code>nao_lidos</code> da marcação de leitura continuam <code>0</code>.</p>
+
+<p>Leitura e interesse são sempre os do próprio usuário do token. A resposta não traz quem mais leu, os totais nem os cargos de destino.</p>
+<h3 id='rotas'>Rotas</h3>
+<table><thead>
+<tr>
+<th>Rota</th>
+<th>O que faz</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><code>GET /v2/app/avisos</code></td>
+<td>Lista os avisos, do mais recente ao mais antigo, com paginação</td>
+</tr>
+<tr>
+<td><code>GET /v2/app/avisos/nao_lidos</code></td>
+<td>Quantidade de avisos não lidos, para o número no sino</td>
+</tr>
+<tr>
+<td><code>GET /v2/app/avisos/:id</code></td>
+<td>O aviso completo. Abrir o aviso <strong>não</strong> o marca como lido</td>
+</tr>
+<tr>
+<td><code>POST /v2/app/avisos/:id/leitura</code></td>
+<td>Marca como lido. Repetir não dá erro nem duplica</td>
+</tr>
+<tr>
+<td><code>DELETE /v2/app/avisos/:id/leitura</code></td>
+<td>Marca como não lido</td>
+</tr>
+<tr>
+<td><code>POST /v2/app/avisos/:id/interesse</code></td>
+<td>Registra interesse. Só em aviso do tipo <code>novo</code>. Repetir não dá erro nem duplica</td>
+</tr>
+<tr>
+<td><code>DELETE /v2/app/avisos/:id/interesse</code></td>
+<td>Remove o interesse</td>
+</tr>
+</tbody></table>
+<h3 id='query-parameters-da-lista'>Query Parameters da lista</h3>
+<table><thead>
+<tr>
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Exemplo</th>
+<th>Descrição</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>situacao</td>
+<td>string</td>
+<td>nao_lidos</td>
+<td><code>nao_lidos</code> ou <code>todos</code>. Padrão: <code>todos</code></td>
+</tr>
+<tr>
+<td>tipo</td>
+<td>string</td>
+<td>novo</td>
+<td><code>novo</code>, <code>melhoria</code>, <code>correcao</code> ou <code>instabilidade</code></td>
+</tr>
+<tr>
+<td>_page</td>
+<td>integer</td>
+<td>1</td>
+<td>Página. Padrão: 1</td>
+</tr>
+<tr>
+<td>_limit</td>
+<td>integer</td>
+<td>20</td>
+<td>Avisos por página. Padrão: 30, máximo: 100</td>
+</tr>
+</tbody></table>
+<h3 id='campos-da-lista'>Campos da lista</h3>
+<table><thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>id</td>
+<td>integer</td>
+<td>Identificador do aviso</td>
+</tr>
+<tr>
+<td>codigo</td>
+<td>string</td>
+<td>Código do aviso, como no sistema: letra do tipo (N, M, C ou I), número sequencial no ano e ano. Exemplo: <code>N001.2026</code></td>
+</tr>
+<tr>
+<td>titulo</td>
+<td>string</td>
+<td>Título</td>
+</tr>
+<tr>
+<td>tipo</td>
+<td>string</td>
+<td><code>novo</code>, <code>melhoria</code>, <code>correcao</code> ou <code>instabilidade</code></td>
+</tr>
+<tr>
+<td>publicado_em</td>
+<td>string</td>
+<td>Data e hora da publicação (ISO 8601)</td>
+</tr>
+<tr>
+<td>resumo</td>
+<td>string</td>
+<td>Começo do texto, sem formatação, com até 160 caracteres</td>
+</tr>
+<tr>
+<td>lido</td>
+<td>boolean</td>
+<td>Se o usuário já leu</td>
+</tr>
+<tr>
+<td>lido_em</td>
+<td>string, null</td>
+<td>Quando o usuário marcou como lido</td>
+</tr>
+<tr>
+<td>interesse</td>
+<td>boolean</td>
+<td>Se o usuário registrou interesse</td>
+</tr>
+<tr>
+<td>interesse_em</td>
+<td>string, null</td>
+<td>Quando o usuário registrou interesse</td>
+</tr>
+<tr>
+<td>pode_ter_interesse</td>
+<td>boolean</td>
+<td><code>true</code> só nos avisos do tipo <code>novo</code></td>
+</tr>
+<tr>
+<td>quantidade_de_anexos</td>
+<td>integer</td>
+<td>Quantos anexos o aviso tem</td>
+</tr>
+</tbody></table>
+<h3 id='aviso-completo'>Aviso completo</h3>
+<blockquote>
+<p>Exemplo de resposta de <code>GET /v2/app/avisos/6</code>:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"codigo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"N002.2026"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"titulo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Novo módulo: Posição da Cobrança"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"novo"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"publicado_em"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-23T00:36:11.000-03:00"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resumo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O módulo Posição da Cobrança foi criado para permitir que o sindicato registre..."</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"lido"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"lido_em"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"interesse"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"interesse_em"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"pode_ter_interesse"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"quantidade_de_anexos"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"descricao_html"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;h2&gt;Novo módulo: Posição da Cobrança&lt;/h2&gt;&lt;p&gt;O módulo &lt;strong&gt;Posição da Cobrança&lt;/strong&gt; ...&lt;/p&gt;&lt;img src=</span><span class="se">\"</span><span class="s2">https://afsys.com.br/imagens/avisos/image.png</span><span class="se">\"</span><span class="s2"> alt=</span><span class="se">\"</span><span class="s2">Tela de cadastro da empresa</span><span class="se">\"</span><span class="s2">&gt;"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"descricao_texto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Novo módulo: Posição da Cobrança</span><span class="se">\n\n</span><span class="s2">O módulo Posição da Cobrança ..."</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"anexos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image.png"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image/png"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tamanho"</span><span class="p">:</span><span class="w"> </span><span class="mi">84956</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.afsys.com.br/rails/active_storage/blobs/redirect/.../image.png"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Traz os campos da lista e mais:</p>
+
+<table><thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>descricao_html</td>
+<td>string</td>
+<td>Texto do aviso em HTML simplificado para o aplicativo. Só vêm títulos, parágrafos, listas, negrito, itálico, citações, links e imagens. Não vem estilo, classe, script nem tabela (o texto das células continua). Links e imagens só com endereço <code>https://</code>: link com outro endereço vira texto, e imagem com outro endereço é retirada</td>
+</tr>
+<tr>
+<td>descricao_texto</td>
+<td>string</td>
+<td>O mesmo texto sem formatação, com linhas em branco entre os parágrafos e <code>•</code> nos itens de lista</td>
+</tr>
+<tr>
+<td>anexos</td>
+<td>array</td>
+<td>Arquivos do aviso (imagens e PDF): <code>nome</code>, <code>tipo</code>, <code>tamanho</code> em bytes e <code>url</code></td>
+</tr>
+</tbody></table>
+
+<p><code>titulo</code>, <code>resumo</code> e <code>descricao_texto</code> são texto puro e podem conter <code>&lt;</code> e <code>&gt;</code>. Mostre esses campos sempre como texto, nunca os insira como HTML (por exemplo, numa WebView). Só o <code>descricao_html</code> é para ser exibido como HTML.</p>
+<h3 id='respostas-das-marcacoes'>Respostas das marcações</h3>
+<blockquote>
+<p>Exemplo de resposta de <code>POST /v2/app/avisos/9/leitura</code>:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="nl">"lido"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">"lido_em"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-29T10:15:00.000-03:00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"nao_lidos"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<blockquote>
+<p>Exemplo de resposta de <code>POST /v2/app/avisos/8/interesse</code>:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nl">"interesse"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">"interesse_em"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-29T10:16:00.000-03:00"</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>A leitura devolve também <code>nao_lidos</code>, a quantidade nova de não lidos, para o aplicativo atualizar o sino sem outra chamada. Ao marcar como não lido, <code>lido</code> vem <code>false</code> e <code>lido_em</code> vem <code>null</code>. Ao remover o interesse, <code>interesse</code> vem <code>false</code> e <code>interesse_em</code> vem <code>null</code>.</p>
+<h3 id='erros-4'>Erros</h3>
+<table><thead>
+<tr>
+<th>Código</th>
+<th>Quando</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>400</td>
+<td><code>situacao</code> ou <code>tipo</code> com valor desconhecido</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Sem token, ou token inválido ou vencido, como na Configuração do aplicativo</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Token de associado</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Aviso inexistente, rascunho ou direcionado a outro cargo</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Interesse em aviso que não é do tipo <code>novo</code>. A resposta traz <code>&quot;codigo&quot;: &quot;interesse_somente_em_novidade&quot;</code></td>
 </tr>
 </tbody></table>
 <h1 id='associados-interessados'>Associados Interessados</h1>
