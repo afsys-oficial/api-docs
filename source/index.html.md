@@ -1459,7 +1459,7 @@ curl -X GET "https://webapi.afsys.com.br/v2/app/avisos?situacao=nao_lidos&_page=
 
 Avisos da AFSYS para os usuários dos sindicatos: novidades, melhorias, correções e instabilidades. São os mesmos avisos que aparecem no sistema, com as mesmas regras de quem vê cada um.
 
-O usuário vê os avisos publicados para todos e os direcionados ao cargo dele. Rascunhos nunca aparecem. A equipe AFSYS vê todos os publicados, e a quantidade de não lidos dela é sempre `0`, como no sistema.
+O usuário vê os avisos publicados para todos e os direcionados ao cargo dele. Rascunhos nunca aparecem. A equipe AFSYS vê todos os publicados, e a quantidade de não lidos dela é sempre `0`, como no sistema. Para ela, `situacao=nao_lidos` lista os avisos que ela ainda não leu, mas `quantidade` e o `nao_lidos` da marcação de leitura continuam `0`.
 
 Leitura e interesse são sempre os do próprio usuário do token. A resposta não traz quem mais leu, os totais nem os cargos de destino.
 
@@ -1539,6 +1539,8 @@ Campo | Tipo | Descrição
 descricao_html | string | Texto do aviso em HTML simplificado para o aplicativo. Só vêm títulos, parágrafos, listas, negrito, itálico, citações, links e imagens. Não vem estilo, classe, script nem tabela (o texto das células continua). Links e imagens só com endereço `https://`: link com outro endereço vira texto, e imagem com outro endereço é retirada
 descricao_texto | string | O mesmo texto sem formatação, com linhas em branco entre os parágrafos e `•` nos itens de lista
 anexos | array | Arquivos do aviso (imagens e PDF): `nome`, `tipo`, `tamanho` em bytes e `url`
+
+`titulo`, `resumo` e `descricao_texto` são texto puro e podem conter `<` e `>`. Mostre esses campos sempre como texto, nunca os insira como HTML (por exemplo, numa WebView). Só o `descricao_html` é para ser exibido como HTML.
 
 ### Respostas das marcações
 
